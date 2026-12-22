@@ -1,0 +1,17 @@
+# 網站設定：書名、首頁分組（只供瀏覽）。新增的章節會自動列入；沒對到分組的會列在「其他」。
+title: Katzung 藥理學
+sub: Basic & Clinical Pharmacology 第 12 版中文筆記
+example: warfarin 交互作用
+order: file
+groups:
+- {name: 基本原則, from: 1, to: 5}
+- {name: 自律神經, from: 6, to: 10}
+- {name: 心血管與腎臟, from: 11, to: 15}
+- {name: 平滑肌相關, from: 16, to: 20}
+- {name: 中樞神經, from: 21, to: 32}
+- {name: 血液、發炎與痛風, from: 33, to: 36}
+- {name: 內分泌, from: 37, to: 42}
+- {name: 化學治療, from: 43, to: 55}
+- {name: 毒理, from: 56, to: 58}
+- {name: 特殊主題, from: 59, to: 66}
+- {name: 附錄（非第 12 版獨立章節）, paths: [katz/app1.md, katz/app2.md, katz/app3.md]}

@@ -2,7 +2,6 @@ baseURL = "/katz/"
 languageCode = "zh-tw"
 defaultContentLanguage = "zh-tw"
 title = "Katzung Basic & Clinical Pharmacology"
-theme = "PaperMod"
 publishDir = "docs"
 
 [frontmatter]
