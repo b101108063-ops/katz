@@ -4,10 +4,10 @@
 
 ## 網站結構
 
-- Hugo + PaperMod（submodule），推到 `main` 後由 GitHub Actions 自動部署；搜尋用 Pagefind
+- Hugo，版型在 `layouts/`（與 ICU Book 相同，不再使用 PaperMod），推到 `main` 後由 GitHub Actions 自動部署；搜尋讀 `index.json`（不再使用 Pagefind）
 - 章節：`content/katz/chNN.md`，**章號 = Katzung 第 12 版章號（CH01–66）**
 - 附錄（第 12 版無獨立章節）：`app1` 中樞興奮劑、`app2` 眼科用藥、`app3` 生物製劑
-- 首頁目錄寫死在 `layouts/index.html`，新增或改章名時要一起改
+- 首頁目錄自動產生；分組在 `data/book.yaml`，沒對到分組的章會列在「其他」
 - 站內連結格式：`[CH12 名稱](../ch12/)`
 
 ## 寫作格式

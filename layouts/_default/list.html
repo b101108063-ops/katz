@@ -1,42 +1,17 @@
+{{ define "tools" }}{{ if .File }}{{ if partialCached "current.html" . .RelPermalink }}<button type="button" id="toc-btn" aria-expanded="false" aria-controls="toc">目錄</button>{{ end }}{{ end }}{{ end }}
+{{ define "title" }}{{ $t := .Title }}{{ if .File }}{{ with partialCached "current.html" . .RelPermalink }}{{ $t = .m.title }}{{ end }}{{ end }}{{ $t }} | {{ (partial "book-data.html" .).title }}{{ end }}
 {{ define "main" }}
-<header class="page-header" style="text-align:center; margin-bottom:2rem;">
-    <h1>{{ .Title }}</h1>
-</header>
-<div class="list-container">
-    {{ range .Pages }}
-        <a href="{{ .Permalink }}" class="list-item">
-            <span class="section-title">📖 {{ .Title }}</span>
-            <span class="arrow">➔</span>
-        </a>
-    {{ end }}
-</div>
-<style>
-    .list-container {
-        max-width: 800px;
-        margin: 0 auto;
-        display: flex;
-        flex-direction: column;
-        gap: 10px;
-    }
-    .list-item {
-        display: flex;
-        align-items: center;
-        justify-content: space-between;
-        padding: 1rem 1.5rem;
-        background-color: #242526;
-        color: #e5e7eb;
-        text-decoration: none;
-        border-radius: 8px;
-        border: 1px solid #38393a;
-        font-size: 1.05rem;
-        font-weight: 500;
-        transition: all 0.2s ease-in-out;
-    }
-    .list-item:hover {
-        background-color: #2a2b2c;
-        border-color: #3a86ff;
-        transform: translateX(4px);
-    }
-    .arrow { color: #3a86ff; font-weight: bold; }
-</style>
+{{ $cur := false }}{{ $key := "" }}{{ if .File }}{{ $cur = partialCached "current.html" . .RelPermalink }}{{ $key = strings.TrimSuffix "/" .File.Dir }}{{ end }}
+{{ if $cur }}{{ partial "chapter.html" (dict "page" . "cur" $cur) }}
+{{ else }}
+<main id="main" class="home">
+  <h1>{{ .Title }}</h1>
+  {{ if in (slice "taxonomy" "term") .Kind }}<ul class="plain-list">{{ range .Pages }}<li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>{{ end }}</ul>
+  {{ else }}
+  {{ $hit := false }}{{ range (partialCached "book.html" site "book").groups }}{{ if and $key (eq .key $key) }}{{ $hit = true }}{{ end }}{{ end }}
+  {{ partial "chapters.html" (dict "only" (cond $hit $key "")) }}
+  {{ end }}
+</main>
 {{ end }}
+{{ end }}
+{{ define "scripts" }}{{ if .File }}{{ if partialCached "current.html" . .RelPermalink }}{{ partial "toc-js.html" . }}{{ end }}{{ end }}{{ end }}
