@@ -20,3 +20,4 @@ isPlainText = true
 
 [params]
   defaultTheme = "dark"
+  disableThemeToggle = true
